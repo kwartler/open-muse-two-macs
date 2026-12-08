@@ -18,12 +18,12 @@ Sources:
 
 ## Context and constraint
 
-Ted's friend wants local hosting because his work carries high security requirements, so a managed cloud model (a "controlled GPU like Claude") is a risk. That drives two tracks:
+Ted's friend wants local hosting because his work carries high security requirements, so a managed cloud model (a "controlled GPU like Claude") is a risk. Use is possibly commercial, single user. That drives two tracks:
 
-- Track A: run Muse Spark Open on two Macs.
-- Track B (alternative): a different top open-weight model on a dedicated local GPU server he can procure.
+- Track A: run Muse Spark Open on two Macs, using Meta's own recommended Mac hardware.
+- Track B (alternative): a different top open-weight model on a dedicated local GPU server he can procure, budget around $50k.
 
-Both tracks answer the same benchmark, harness, and limits questions. Security framing (no data leaving his hardware) applies to both.
+Both tracks answer the same benchmark, harness, and limits questions. Security framing (no data leaving his hardware) applies to both. Because use is possibly commercial, the plan includes a license review step.
 
 ## Research questions
 
@@ -46,17 +46,32 @@ Goal: Ted's friend knows Claude Code. In the ideal state, the same style of harn
 
 ### 3. Track A: Muse Spark Open on two Macs, and the limits
 
-- Memory math: NVFP4 weights are roughly 400+ GB; BF16 roughly 1.6 TB. Whether two Macs can serve this depends on unified memory per machine. Verify exact checkpoint sizes.
-- Distributed inference on Apple Silicon: evaluate MLX distributed serving (mlx-lm), llama.cpp RPC across machines, and exo.
-- Limits to quantify: expected tokens per second, prompt-processing speed, maximum context length at a given memory budget, KV cache footprint, inter-Mac bandwidth requirements (Thunderbolt vs Ethernet), and quality loss from quantization.
-- Verdict: feasible / feasible-but-slow / not feasible, with the numbers behind it.
+Meta's recommended Macs (per its official Mac cookbook, https://dev.meta.ai/docs/cookbook/muse-spark-open-mac):
 
-### 4. Track B (alternative): another top open-weight model on a procured local GPU server
+- Two Mac Studio computers with the M5 Ultra chip and 512 GB of unified memory each, or four Mac Studios with 256 GB each.
+- macOS 26.2 or later, MLX 0.30.1 or later, direct Thunderbolt 5 link between the machines, mlx-lm as the serving harness. Meta's stated setup time is about 4 hours.
+- The model does not fit in one Mac's memory; roughly a terabyte of unified memory is required.
+
+Execution phase: verify these requirements against the cookbook itself, price the recommended two-Mac-Studio configuration at current Apple retail, and check third-party reports for real-world results.
+
+Remaining Track A questions:
+
+- Memory math: NVFP4 weights are roughly 400+ GB; BF16 roughly 1.6 TB. Verify exact checkpoint sizes and what the 512 GB-per-Mac setup implies about quantization.
+- Distributed inference on Apple Silicon: Meta's cookbook uses mlx-lm across Thunderbolt-linked Mac Studios; also evaluate llama.cpp RPC and exo as alternatives.
+- Limits to quantify: expected tokens per second, prompt-processing speed, maximum context length at a given memory budget, KV cache footprint, inter-Mac bandwidth requirements, and quality loss from quantization.
+- Verdict: feasible / feasible-but-slow / not feasible on the recommended hardware, with the numbers behind it.
+
+### 4. Track B (alternative): another top open-weight model on a procured local GPU server, budget about $50k
 
 - Shortlist top open-weight alternatives to Muse Spark Open (for example Muse Glimmer, Qwen's flagship, gpt-oss, DeepSeek's latest) and score them on the same science, coding, and design questions as section 1.
-- Size the server for each candidate: GPU count and VRAM at a sensible quantization, rough procurement cost range, and expected tokens per second.
+- Size the server for each candidate within a ~$50k budget: GPU count and VRAM at a sensible quantization, expected tokens per second, and what that budget buys from workstation and server vendors.
 - Compare Track A vs Track B on capability, cost, setup complexity, and security properties. A GPU server running vLLM or SGLang may be simpler than two-Mac distributed inference; say so if the evidence supports it.
 - Recommend one path, with the tradeoffs explicit.
+
+### 5. License review (because use is possibly commercial)
+
+- Read the Muse Model License in full (linked from the Hugging Face repo) and answer: does it permit commercial use by a single user, what restrictions apply, and are there reporting or registration duties?
+- Do the same for any Track B shortlisted model. Flag anything that would block the friend's use before he buys hardware.
 
 ## Method
 
@@ -64,14 +79,33 @@ For each question: gather primary sources first, record every claim in RESULTS.m
 
 ## Deliverables (execution phase, after Ted approves)
 
-- RESULTS.md: benchmark comparison tables with sources and dates, plus the design-benchmark finding.
-- SETUP.md: step-by-step instructions for the recommended path: hardware requirements, software install, model download, serving (two-Mac distributed or GPU server), and verification tests.
+- RESULTS.md: benchmark comparison tables with sources and dates, plus the design-benchmark finding and the license review.
+- SETUP.md: step-by-step instructions for the recommended path: hardware requirements and pricing, software install, model download, serving (two-Mac distributed or GPU server), and verification tests.
 - HARNESS.md: harness / front-end setup and Claude-to-local routing configuration written for the friend.
 
 ## Open questions for Ted
 
-1. What are the two Macs (chip and unified memory each)? This decides whether the 816B checkpoint fits at all, or whether we plan around a smaller variant.
-2. Priority order among coding, science, and design?
-3. Is the friend's use commercial? The Muse Model License has limited commercial terms.
-4. Rough budget for the Track B server, so procurement options are realistic?
-5. Does the friend's security constraint allow any cloud API at all (for example Claude as a fallback route), or must everything stay fully local?
+1. Priority order among coding, science, and design?
+2. Does the friend's security constraint allow any cloud API at all (for example Claude as a fallback route), or must everything stay fully local?
+
+## Sources (citations for every claim above)
+
+Ted asked for URL citations for his friend's reference. Every factual claim in this plan, and later every claim in RESULTS.md, carries a source URL.
+
+Model identity, size, license, and release date:
+
+- https://dev.meta.ai/models/muse-spark-open - Meta's model page: Muse Spark Open is the open-weight release of Muse Spark, positioned for coding and agentic work, with additional safety post-training.
+- https://dev.meta.ai/docs/muse-spark-open - Meta's docs: self-host from a downloaded checkpoint with SGLang, vLLM, or another runtime, or use Meta's hosted Model API.
+- https://dev.meta.ai/docs/models - Meta's model family page: Muse Glimmer is open-weight and runs on your own hardware.
+- https://huggingface.co/collections/meta-models/muse-spark-open - Hugging Face collection: 816B parameters, 42B active, BF16 and NVFP4 weights, updated Oct 15.
+- https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B - model repo: Muse Model License, release date October 15, 2026, gated download.
+
+Recommended Mac hardware:
+
+- https://dev.meta.ai/docs/cookbook/muse-spark-open-mac - Meta's official Mac cookbook: two Mac Studios with M5 Ultra and 512 GB unified memory each, mlx-lm across Thunderbolt-linked Mac Studios, about 4 hours to set up.
+- https://www.pine-and-birch.com/blog/muse-spark-open-mac-studio-local-ai - third-party recap: two Mac Studios, M5 Ultra, 512 GB each (or four with 256 GB), macOS 26.2+, MLX 0.30.1+, direct Thunderbolt cable.
+- https://www.strataintelligence.co/resources/run-ai-locally-on-mac - third-party recap: about a terabyte of memory needed, same two recommended setups, Thunderbolt 5 pairing.
+- https://unifiedmem.dev/blog/muse-spark-open-on-mac/ - day-one MLX, oMLX and llama.cpp support; what 16-64 GB Macs can and cannot do.
+- https://www.logeshwaran.org/2026/10/meta-muse-spark-open-run-locally-aws.html - memory vs speed sizing table (total parameters drive memory, active parameters drive speed), plus Claude Code and OpenCode setup notes.
+
+During execution, every source above gets fetched in full and re-verified, and any new claim gets its own URL before it goes into RESULTS.md.
