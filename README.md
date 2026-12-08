@@ -1,6 +1,6 @@
 # open-muse-two-macs
 
-Research for running Meta's Muse Spark Open ("open muse") on two Macs, how it compares to Claude Opus and Sonnet, and how to drive it from a Claude-Code-style harness. Prepared for Ted Kwartler and a friend. Fully local requirement, possibly commercial single-user use, budgets ~$50k and ~$20k.
+Research for running Meta's Muse Spark Open ("open muse") on two Macs, how it compares to Claude Opus and Sonnet, and how to drive it from a Claude-Code-style harness. Fully local requirement, possibly commercial single-user use, budgets ~$50k and ~$20k.
 
 ## Status
 
@@ -35,4 +35,3 @@ Full arithmetic, sources and notes: COMPARISON.md. "not found" means no located 
 - RESULTS.md: benchmark comparison (coding, design, science), Track A feasibility, Track B sizing at $50k and $20k, license review, harness findings. Every claim carries a source URL.
 - SETUP.md: step-by-step build and serve instructions for the two-Mac setup.
 - HARNESS.md: front-end setup, CLI (Claude Code, OpenCode) and GUI (LM Studio, Jan, Open WebUI), fully local.
-
