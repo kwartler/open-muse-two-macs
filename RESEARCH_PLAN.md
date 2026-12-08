@@ -44,13 +44,22 @@ Priority order: coding, then design, then science.
 
 Sources to use: Meta model card, Anthropic model cards, Artificial Analysis, LMArena, and independent evaluations.
 
-### 2. Harness: a Claude-Code-like front end for the local model
+### 2. Harness: Claude Code itself, routed to the local model
 
-Goal: Ted's friend knows Claude Code. The ideal state is the same style of agentic harness driving the locally hosted model. Because nothing may call a cloud API, the harness must run against a local OpenAI-compatible endpoint only; Claude Code itself is a UX reference, not a deployment option, since it talks to Anthropic.
+Ted asked whether the Claude CLI (Claude Code) can be pointed at a local endpoint. Answer (verified Dec 8, 2026): yes. Claude Code is now the leading harness candidate, since the friend already knows it.
 
-- Requirements: agentic coding workflow, fully local operation against an OpenAI-compatible endpoint (vLLM, SGLang, or mlx-lm server), no required cloud calls.
-- Candidates to evaluate: OpenCode, Aider, Cline / Roo Code, and LiteLLM as a local routing layer. Verify each one works with no external API dependency.
-- Deliverable: one recommended harness plus a working local configuration.
+- Claude Code honors the ANTHROPIC_BASE_URL environment variable (documented in Anthropic's env-var docs). Point it at a local server that speaks Anthropic's Messages API and it runs against the local model instead of Anthropic's cloud.
+- Compatible local servers: vLLM (official Claude Code integration guide, aimed at fully local/private coding assistance), Ollama (Anthropic Messages API compatible since v0.14.0, Jan 2026), LM Studio, llama.cpp's llama-server, and MLX servers. LiteLLM or claude-code-router can sit in between as a translation and routing layer.
+- Practical requirement: the local model needs reliable tool calling and a large context window (64K or more recommended).
+
+Fully-local caveats to verify during execution:
+
+- Residual egress: Claude Code makes telemetry, error-reporting, and update-check calls by default. The documented kill switch is CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 (described for air-gapped and strict-egress machines that should only reach the model API), plus DISABLE_TELEMETRY=1. Execution must verify with a network monitor that no traffic leaves the machine once these are set.
+- Terms: Anthropic's gateway docs state it does not endorse or support routing Claude Code to non-Claude models, and use remains governed by Anthropic's terms of service. Whether that permits the friend's possibly-commercial use goes into the license review (section 5), alongside the Muse Model License.
+- GUI path: Ted noted the friend may not use a CLI. Cover a graphical front end too: LM Studio, Jan (open source, offline-first), or Open WebUI (browser-based, multi-user, runs entirely offline), all pointed at the local model server. Recommend by user type: Claude Code (or OpenCode) for a terminal-comfortable developer; LM Studio or Jan for a GUI user; Open WebUI if he later shares the server with colleagues.
+- Fallback candidates if Claude Code proves unsuitable on terms or behavior: OpenCode, Aider, Cline / Roo Code, all of which run fully local against OpenAI-compatible endpoints.
+
+Deliverable: one recommended harness plus a working local configuration, with the egress verification results documented.
 
 ### 3. Track A: Muse Spark Open on two Macs, and the limits
 
@@ -117,5 +126,18 @@ Recommended Mac hardware:
 - https://www.strataintelligence.co/resources/run-ai-locally-on-mac - third-party recap: about a terabyte of memory needed, same two recommended setups, Thunderbolt 5 pairing.
 - https://unifiedmem.dev/blog/muse-spark-open-on-mac/ - day-one MLX, oMLX and llama.cpp support; what 16-64 GB Macs can and cannot do.
 - https://www.logeshwaran.org/2026/10/meta-muse-spark-open-run-locally-aws.html - memory vs speed sizing table (total parameters drive memory, active parameters drive speed), plus Claude Code and OpenCode setup notes.
+
+Harness and local-endpoint routing:
+
+- https://code.claude.com/docs/en/env-vars - Anthropic's Claude Code env-var docs, including ANTHROPIC_BASE_URL.
+- https://docs.vllm.ai/en/latest/serving/integrations/claude_code/ - vLLM's official Claude Code integration: run fully local/private coding assistance with open-weight models.
+- https://ollama.com/blog/claude - Ollama's Anthropic Messages API compatibility (v0.14.0+, Jan 16, 2026), local and cloud use with Claude Code.
+- https://lmstudio.ai/docs/integrations/claude-code - LM Studio's Anthropic-compatible /v1/messages endpoint for Claude Code.
+- https://vdf.ai/blog/claude-code-local-llm-setup - local setup with Ollama, LM Studio, llama.cpp; tool calling and 64K+ context recommendation.
+- https://www.turboai.dev/docs/claude-code/env-vars/CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC - CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 for air-gapped / strict-egress machines.
+- https://code.claude.com/docs/en/data-usage - Anthropic's data-usage doc referencing CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC.
+- https://code.claude.com/docs/en/llm-gateway - Anthropic's gateway docs: no endorsement or support for routing Claude Code to non-Claude models.
+- https://code.claude.com/docs/en/legal-and-compliance - the terms governing Claude Code use.
+- https://github.com/anthropics/claude-code/issues/5577 - open clarification request on ANTHROPIC_BASE_URL with custom models and Anthropic's terms.
 
 During execution, every source above gets fetched in full and re-verified, and any new claim gets its own URL before it goes into RESULTS.md.
