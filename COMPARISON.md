@@ -4,7 +4,7 @@ Requested by Ted, December 8, 2026. Same sources as RESULTS.md; gpt-oss-120b ("O
 
 ## Benchmarks
 
-| Benchmark | gpt-oss-120b (open, Apache 2.0) | Muse Spark Open (open) | Claude Sonnet 5 (API only) | Claude Opus 5 (API only) |
+| Benchmark | gpt-oss-120b (open, Apache 2.0) | Muse Spark Open (open) | **Claude Sonnet 5 (public cloud, for comparison only)** | **Claude Opus 5 (public cloud, for comparison only)** |
 | --- | --- | --- | --- | --- |
 | SWE-bench Verified (coding) | 62.4% | 84.3% | 85.2% | 96.0% |
 | Terminal-Bench 2.1 (coding) | not found | 76.4% | not found | not found |
@@ -23,7 +23,7 @@ Read: gpt-oss-120b is a full generation behind Muse Spark Open on coding and sci
 
 One-time hardware for the local models vs pay-per-token API for Claude. Marginal cost per token on owned hardware is electricity only.
 
-| Cost item | gpt-oss-120b | Muse Spark Open | Claude Sonnet 5 | Claude Opus 5 |
+| Cost item | gpt-oss-120b | Muse Spark Open | **Claude Sonnet 5 (public cloud, for comparison only)** | **Claude Opus 5 (public cloud, for comparison only)** |
 | --- | --- | --- | --- | --- |
 | Runs fully local | yes | yes | no | no |
 | Local hardware | 1x RTX PRO 6000 workstation, ~$18-19k | 2x Mac Studio M5 Ultra 512 GB: $22,299 x 2 = $44,598 | not possible | not possible |
@@ -44,3 +44,4 @@ Sources:
 - RTX PRO 6000 workstation ~$18-19k and gpt-oss-120b at ~150 tok/s on it: https://usermode.ai/self-hosted/hardware/rtx-pro-6000-workstation
 - Muse speed 15.7-25 tok/s on two M5 Ultra Mac Studios (Apple ML Research, Oct 15, 2026): https://7minai.com/news/mlx-muse-spark-open-mac-studio-cluster-rdma/
 - Claude API prices (checked Dec 8, 2026): https://platform.claude.com/docs/en/about-claude/pricing , https://platform.claude.com/docs/en/models/sonnet-5/overview , https://platform.claude.com/docs/en/models/opus-5/overview . Note: Anthropic now lists Sonnet 5 and Opus 5 as legacy behind the 5.5 models; the benchmark set in RESULTS.md used the 5.0 pair, so the prices above match those models.
+
