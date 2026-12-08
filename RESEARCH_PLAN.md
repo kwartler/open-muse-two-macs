@@ -18,31 +18,39 @@ Sources:
 
 ## Context and constraint
 
-Ted's friend wants local hosting because his work carries high security requirements, so a managed cloud model (a "controlled GPU like Claude") is a risk. Use is possibly commercial, single user. That drives two tracks:
+Ted's friend wants local hosting because his work carries high security requirements. Everything must stay fully local: no cloud API, no managed model, no fallback to Anthropic or any other hosted service. Use is possibly commercial, single user. That drives two tracks:
 
 - Track A: run Muse Spark Open on two Macs, using Meta's own recommended Mac hardware.
-- Track B (alternative): a different top open-weight model on a dedicated local GPU server he can procure, budget around $50k.
+- Track B (alternative): a different top open-weight model on a dedicated local GPU server he can procure, at two budget points: about $50k, and a low-cost rig at about $20k.
 
 Both tracks answer the same benchmark, harness, and limits questions. Security framing (no data leaving his hardware) applies to both. Because use is possibly commercial, the plan includes a license review step.
+
+Decisions locked by Ted (Dec 8, 2026):
+
+- Benchmark priority: coding first, then design, then science.
+- Fully local only, no cloud API fallback.
+- Hardware budgets: ~$50k primary, ~$20k low-cost alternative.
 
 ## Research questions
 
 ### 1. Benchmark comparison: Muse Spark Open vs Claude Opus vs Claude Sonnet
 
-- Science: verify current headline science benchmarks (GPQA Diamond, MMLU-Pro, frontier math such as AIME) and pull each model's scores.
-- Coding: SWE-bench Verified, Terminal-Bench, LiveCodeBench, and other current agentic-coding evals.
-- Design / machine design: investigate whether any benchmark exists for machine or engineering design (CAD generation, engineering reasoning, spatial/mechanical tasks). If none exists, say so explicitly and document the nearest proxies instead.
-- Compare like for like: note which numbers come from Meta-authored eval suites vs third-party or Anthropic-published results, and record the date of every figure.
+Priority order: coding, then design, then science.
+
+- Coding (first): SWE-bench Verified, Terminal-Bench, LiveCodeBench, and other current agentic-coding evals.
+- Design / machine design (second): investigate whether any benchmark exists for machine or engineering design (CAD generation, engineering reasoning, spatial/mechanical tasks). If none exists, say so explicitly and document the nearest proxies instead.
+- Science (third): verify current headline science benchmarks (GPQA Diamond, MMLU-Pro, frontier math such as AIME) and pull each model's scores.
+- Compare like for like: note which numbers come from Meta-authored eval suites vs third-party or Anthropic-published results, and record the date of every figure. The Claude numbers are a capability reference only; Claude itself is ruled out for deployment because nothing may leave his hardware.
 
 Sources to use: Meta model card, Anthropic model cards, Artificial Analysis, LMArena, and independent evaluations.
 
-### 2. Harness: a Claude-Code-like front end that can route to the local model
+### 2. Harness: a Claude-Code-like front end for the local model
 
-Goal: Ted's friend knows Claude Code. In the ideal state, the same style of harness routes prompts to the locally hosted Muse Spark Open (and optionally falls back to Claude).
+Goal: Ted's friend knows Claude Code. The ideal state is the same style of agentic harness driving the locally hosted model. Because nothing may call a cloud API, the harness must run against a local OpenAI-compatible endpoint only; Claude Code itself is a UX reference, not a deployment option, since it talks to Anthropic.
 
-- Requirements: agentic coding workflow, support for an OpenAI-compatible endpoint, and routing between Anthropic's API and a local server.
-- Candidates to evaluate: Claude Code behind a proxy/router, OpenCode, Aider, Cline / Roo Code, and LiteLLM as the routing layer.
-- Deliverable: one recommended harness plus a working routing configuration.
+- Requirements: agentic coding workflow, fully local operation against an OpenAI-compatible endpoint (vLLM, SGLang, or mlx-lm server), no required cloud calls.
+- Candidates to evaluate: OpenCode, Aider, Cline / Roo Code, and LiteLLM as a local routing layer. Verify each one works with no external API dependency.
+- Deliverable: one recommended harness plus a working local configuration.
 
 ### 3. Track A: Muse Spark Open on two Macs, and the limits
 
@@ -52,7 +60,7 @@ Meta's recommended Macs (per its official Mac cookbook, https://dev.meta.ai/docs
 - macOS 26.2 or later, MLX 0.30.1 or later, direct Thunderbolt 5 link between the machines, mlx-lm as the serving harness. Meta's stated setup time is about 4 hours.
 - The model does not fit in one Mac's memory; roughly a terabyte of unified memory is required.
 
-Execution phase: verify these requirements against the cookbook itself, price the recommended two-Mac-Studio configuration at current Apple retail, and check third-party reports for real-world results.
+Execution phase: verify these requirements against the cookbook itself, price the recommended two-Mac-Studio configuration at current Apple retail (and compare against the ~$50k and ~$20k budget points), and check third-party reports for real-world results.
 
 Remaining Track A questions:
 
@@ -61,12 +69,19 @@ Remaining Track A questions:
 - Limits to quantify: expected tokens per second, prompt-processing speed, maximum context length at a given memory budget, KV cache footprint, inter-Mac bandwidth requirements, and quality loss from quantization.
 - Verdict: feasible / feasible-but-slow / not feasible on the recommended hardware, with the numbers behind it.
 
-### 4. Track B (alternative): another top open-weight model on a procured local GPU server, budget about $50k
+### 4. Track B (alternative): another top open-weight model on a procured local GPU server
 
-- Shortlist top open-weight alternatives to Muse Spark Open (for example Muse Glimmer, Qwen's flagship, gpt-oss, DeepSeek's latest) and score them on the same science, coding, and design questions as section 1.
-- Size the server for each candidate within a ~$50k budget: GPU count and VRAM at a sensible quantization, expected tokens per second, and what that budget buys from workstation and server vendors.
+Two budget points:
+
+- Primary: about $50k.
+- Low-cost rig: about $20k, in case the larger budget is not available.
+
+For each budget point:
+
+- Shortlist top open-weight alternatives to Muse Spark Open (for example Muse Glimmer, Qwen's flagship, gpt-oss, DeepSeek's latest) and score them on the same coding, design, and science questions as section 1, in that priority order.
+- Size the build for each candidate: GPU count and VRAM at a sensible quantization, expected tokens per second, and what each budget buys from workstation and server vendors. State plainly which models fit at $20k that do not at $50k, and vice versa.
 - Compare Track A vs Track B on capability, cost, setup complexity, and security properties. A GPU server running vLLM or SGLang may be simpler than two-Mac distributed inference; say so if the evidence supports it.
-- Recommend one path, with the tradeoffs explicit.
+- Recommend one path per budget, with the tradeoffs explicit.
 
 ### 5. License review (because use is possibly commercial)
 
@@ -81,12 +96,7 @@ For each question: gather primary sources first, record every claim in RESULTS.m
 
 - RESULTS.md: benchmark comparison tables with sources and dates, plus the design-benchmark finding and the license review.
 - SETUP.md: step-by-step instructions for the recommended path: hardware requirements and pricing, software install, model download, serving (two-Mac distributed or GPU server), and verification tests.
-- HARNESS.md: harness / front-end setup and Claude-to-local routing configuration written for the friend.
-
-## Open questions for Ted
-
-1. Priority order among coding, science, and design?
-2. Does the friend's security constraint allow any cloud API at all (for example Claude as a fallback route), or must everything stay fully local?
+- HARNESS.md: harness / front-end setup for the fully local configuration, written for the friend.
 
 ## Sources (citations for every claim above)
 
