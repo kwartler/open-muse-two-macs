@@ -1,6 +1,6 @@
 # Results: Open Muse (Muse Spark Open) on Two Macs vs Claude, Tracks A and B
 
-Research executed December 8, 2026. Every claim carries its source URL. Aggregator numbers that disagree are flagged rather than averaged. Benchmark priority per Ted: coding, design, science.
+Research executed December 8, 2026. Every claim carries its source URL. Aggregator numbers that disagree are flagged rather than averaged. Benchmark priority: coding, design, science.
 
 ## One-paragraph answer
 
@@ -8,7 +8,7 @@ Muse Spark Open is a real frontier-class open-weight model: on coding it lands n
 
 ## 1. Benchmark comparison (coding, design, science)
 
-The Claude comparison models are the current frontier pair, Claude Opus 5 (released July 24, 2026) and Claude Sonnet 5. These numbers are a capability reference only: nothing may leave the friend's hardware, so Claude itself is not deployable.
+The Claude comparison models are the current frontier pair, Claude Opus 5 (released July 24, 2026) and Claude Sonnet 5. These numbers are a capability reference only: nothing may leave the target hardware, so Claude itself is not deployable.
 
 ### Coding (first priority)
 
@@ -38,7 +38,7 @@ Benchmarks for machine and engineering design do exist, all recent and mostly ac
 - PySWBench (Nov 30, 2026): native CAD generation with agentic evaluation: https://arxiv.org/html/2611.40526v1
 - CADTests / CADTestBench: test-based text-to-CAD: https://dimitrismallis.github.io/cadtests/
 
-Finding: neither Meta nor Anthropic publishes Muse Spark Open, Opus 5, or Sonnet 5 scores on any of these. No ranking of frontier chat models on machine design exists today. If the friend's design work matters, the practical path is to run one of these benchmarks (BenchCAD 2.0 or CADGenBench are the most usable) against his local Muse deployment as part of acceptance testing. That is flagged in SETUP.md as an optional verification step.
+Finding: neither Meta nor Anthropic publishes Muse Spark Open, Opus 5, or Sonnet 5 scores on any of these. No ranking of frontier chat models on machine design exists today. If design work is a priority, the practical path is to run one of these benchmarks (BenchCAD 2.0 or CADGenBench are the most usable) against a local Muse deployment as part of acceptance testing. That is flagged in SETUP.md as an optional verification step.
 
 ### Science (third priority)
 
@@ -112,7 +112,7 @@ Conclusion: at these budgets, Track B means a smaller top open-weight model, not
 
 ### Track B recommendation
 
-- If the friend wants the best model and can spend ~$50k: Track A (two Mac Studios) is the only way at this budget to run the full 816B Muse. That is the recommendation.
+- For the best model within a ~$50k budget: Track A (two Mac Studios) is the only way at this budget to run the full 816B Muse. That is the recommendation.
 - If speed matters more than peak quality, or the budget is ~$20k: one RTX PRO 6000 workstation with gpt-oss-120b (Apache 2.0) or Qwen3.8-27B, at 5-8x the tokens per second, is the better daily driver, at a real quality cost versus Muse on coding.
 
 ## 4. License review (possibly commercial, single user)
@@ -126,11 +126,11 @@ From secondary readings of the full text:
 - A revenue clause targets model resellers: if a licensee or its affiliates offer AI models to third parties via API and combined gross revenue exceeds US$20 million in any 12-month period, additional conditions apply: https://aimagazine.ca/ai-policy-in-canada/muse-model-license-canada/
 - One reader could not reach the official Meta repo (401) and read a mirror instead: https://www.dplouffe.ca/2026/10/17/muse-spark-open-license-startup/ . A line-by-line reading is at https://undeniableprogress.com/free-to-use-sell-and-distill-with-strings-attached-metas-muse-spark-open-license-read-line-by-line/
 
-Verdict for the friend: single-user commercial use is permitted. The strings that apply to him are the usage policy and, only if he ships a product built on it, the "Built with Muse Spark Open" attribution. The $20M API-reseller clause is irrelevant to his use. This is a summary of secondary sources, not legal advice; he should read the full license text before production use.
+Verdict: single-user commercial use is permitted. The applicable strings are the usage policy and, only if a product is shipped with it, the "Built with Muse Spark Open" attribution. The $20M API-reseller clause is irrelevant to the single-user deployment. This is a summary of secondary sources, not legal advice; read the full license text before production use.
 
 Track B licenses are cleaner: gpt-oss-120b, Qwen3.8 27B and Muse Glimmer 30B are Apache 2.0: https://avenvote.com/open-weight and https://nrzvs.com/en/ai/open . Kimi K3.1 Pro has its own license: https://vramcalculator.com/kimi-k3-1-pro-vram-requirements/
 
-Claude Code as harness: Anthropic's gateway docs say Anthropic does not endorse or support routing Claude Code to non-Claude models, and use remains governed by Anthropic's terms: https://code.claude.com/docs/en/llm-gateway and https://code.claude.com/docs/en/legal-and-compliance . An open clarification request on ANTHROPIC_BASE_URL with custom models: https://github.com/anthropics/claude-code/issues/5577 . If his counsel reads the terms as blocking, use OpenCode or Aider instead; both are open source and fully local.
+Claude Code as harness: Anthropic's gateway docs say Anthropic does not endorse or support routing Claude Code to non-Claude models, and use remains governed by Anthropic's terms: https://code.claude.com/docs/en/llm-gateway and https://code.claude.com/docs/en/legal-and-compliance . An open clarification request on ANTHROPIC_BASE_URL with custom models: https://github.com/anthropics/claude-code/issues/5577 . If legal review reads the terms as blocking, use OpenCode or Aider instead; both are open source and fully local.
 
 ## 5. Harness (CLI and GUI paths)
 
