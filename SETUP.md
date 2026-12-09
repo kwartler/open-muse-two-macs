@@ -1,6 +1,6 @@
 # SETUP: Muse Spark Open on two Mac Studios
 
-Audience: Ted's friend. Assumes the recommended path from RESULTS.md: two Mac Studios, M5 Ultra, 512 GB unified memory each, fully local. Written December 8, 2026; every step's source is cited. Where a step says "use the cookbook's command," copy it from Meta's official guide rather than retyping from memory: https://dev.meta.ai/docs/cookbook/muse-spark-open-mac
+Audience: local-model operators. Assumes the recommended path from RESULTS.md: two Mac Studios, M5 Ultra, 512 GB unified memory each, fully local. Written December 8, 2026; every step's source is cited. Where a step says "use the cookbook's command," copy it from Meta's official guide rather than retyping from memory: https://dev.meta.ai/docs/cookbook/muse-spark-open-mac
 
 ## 0. Bill of materials (about $45-46k before tax)
 
