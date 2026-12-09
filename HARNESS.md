@@ -1,10 +1,10 @@
 # HARNESS: front ends for the local model
 
-Audience: Ted's friend. The model server from SETUP.md exposes a local endpoint; this file connects a front end to it. Two paths: CLI (Claude Code or OpenCode) and GUI (LM Studio, Jan, Open WebUI). Written December 8, 2026; sources cited per claim.
+Audience: local-model operators. The model server from SETUP.md exposes a local endpoint; this file connects a front end to it. Two paths: CLI (Claude Code or OpenCode) and GUI (LM Studio, Jan, Open WebUI). Written December 8, 2026; sources cited per claim.
 
 ## Which one for whom
 
-- Comfortable in a terminal: Claude Code against the local endpoint (path A). It is the tool he knows, and routing it to a local model is a documented setup.
+- Comfortable in a terminal: Claude Code against the local endpoint (path A). It is a familiar tool, and routing it to a local model is a documented setup.
 - Prefers an app: LM Studio or Jan (path B).
 - Wants to share the server with colleagues later: Open WebUI (path B, browser-based, multi-user).
 
@@ -23,7 +23,7 @@ Audience: Ted's friend. The model server from SETUP.md exposes a local endpoint;
 3. Lock down egress before real work. By default Claude Code makes telemetry, error-reporting, and update-check calls. Set:
    - CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1, documented for air-gapped and strict-egress machines: https://www.turboai.dev/docs/claude-code/env-vars/CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC and https://code.claude.com/docs/en/data-usage
    - DISABLE_TELEMETRY=1: https://ghuneim.us/blog/disabling-claude-code-telemetry/
-   - Persist both in ~/.claude/settings.json per the same sources, then verify with a network monitor (for example Little Snitch or lsof) that no connections leave the machine while Claude Code runs. This verification step is a hard requirement for the friend's security posture; do not skip it.
+   - Persist both in ~/.claude/settings.json per the same sources, then verify with a network monitor (for example Little Snitch or lsof) that no connections leave the machine while Claude Code runs. This verification step is a hard requirement for the deployment security requirements; do not skip it.
 4. Terms caveat: Anthropic's gateway docs say it does not endorse or support routing Claude Code to non-Claude models, and use remains governed by Anthropic's terms: https://code.claude.com/docs/en/llm-gateway and https://code.claude.com/docs/en/legal-and-compliance . The open clarification request: https://github.com/anthropics/claude-code/issues/5577 . If counsel objects, switch to OpenCode (open source, built for any provider): it needs no Anthropic anything.
 5. Model requirements for a good Claude Code experience: reliable tool calling and a context window of 64K or more: https://vdf.ai/blog/claude-code-local-llm-setup . Muse Spark Open at xhigh reasoning effort is Meta's recommended configuration for agentic coding: https://lmstudio.ai/models/muse-spark-open
 
