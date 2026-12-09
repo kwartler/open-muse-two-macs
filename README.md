@@ -24,7 +24,7 @@ Research executed December 8, 2026. Headline: two M5 Ultra Mac Studios (512 GB e
 | Local hardware | 1x RTX PRO 6000 workstation, ~$18-19k | 2x Mac Studio M5 Ultra 512 GB: $22,299 x 2 = $44,598 | not possible | not possible |
 | Local speed | ~150 tok/s | 16-25 tok/s | n/a | n/a |
 | API price per M tokens (input / output) | self-hosted ~$0 (third-party hosted APIs exist) | self-hosted ~$0 | $2 / $10 | $5 / $25 |
-| License | Apache 2.0 | Muse Model License ("Built with Muse Spark Open" if he ships) | Anthropic terms | Anthropic terms |
+| License | Apache 2.0 | Muse Model License ("Built with Muse Spark Open" if a product is shipped) | Anthropic terms | Anthropic terms |
 
 Full arithmetic, sources and notes: COMPARISON.md. "not found" means no located published score, not a zero.
 
