@@ -1,6 +1,6 @@
 # Comparison table: gpt-oss-120b vs Muse Spark Open vs Claude Sonnet 5 vs Claude Opus 5
 
-Requested by Ted, December 8, 2026. Same sources as RESULTS.md; gpt-oss-120b ("OSS") numbers added from OpenAI's model card. The Claude models are a capability and cost reference only: they cannot run on the friend's hardware, so they are not deployable for his use case.
+Prepared December 8, 2026. Same sources as RESULTS.md; gpt-oss-120b ("OSS") numbers added from OpenAI's model card. The Claude models are a capability and cost reference only: they cannot run on the target hardware, so they are not deployable for this use case.
 
 ## Benchmarks
 
@@ -29,7 +29,7 @@ One-time hardware for the local models vs pay-per-token API for Claude. Marginal
 | Local hardware | 1x RTX PRO 6000 workstation, ~$18-19k | 2x Mac Studio M5 Ultra 512 GB: $22,299 x 2 = $44,598 | not possible | not possible |
 | Local speed | ~150 tok/s | 16-25 tok/s | n/a | n/a |
 | API price per M tokens (input / output) | self-hosted ~$0 (third-party hosted APIs exist) | self-hosted ~$0 | $2 / $10 | $5 / $25 |
-| License | Apache 2.0 | Muse Model License ("Built with Muse Spark Open" if he ships) | Anthropic terms | Anthropic terms |
+| License | Apache 2.0 | Muse Model License ("Built with Muse Spark Open" if a product is shipped) | Anthropic terms | Anthropic terms |
 
 Arithmetic shown:
 
@@ -44,4 +44,3 @@ Sources:
 - RTX PRO 6000 workstation ~$18-19k and gpt-oss-120b at ~150 tok/s on it: https://usermode.ai/self-hosted/hardware/rtx-pro-6000-workstation
 - Muse speed 15.7-25 tok/s on two M5 Ultra Mac Studios (Apple ML Research, Oct 15, 2026): https://7minai.com/news/mlx-muse-spark-open-mac-studio-cluster-rdma/
 - Claude API prices (checked Dec 8, 2026): https://platform.claude.com/docs/en/about-claude/pricing , https://platform.claude.com/docs/en/models/sonnet-5/overview , https://platform.claude.com/docs/en/models/opus-5/overview . Note: Anthropic now lists Sonnet 5 and Opus 5 as legacy behind the 5.5 models; the benchmark set in RESULTS.md used the 5.0 pair, so the prices above match those models.
-
